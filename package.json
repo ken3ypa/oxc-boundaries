@@ -1,6 +1,6 @@
 {
   "name": "oxc-boundaries",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fast, ESLint-free module boundary checker for TypeScript and JavaScript powered by oxc-parser (compatible with eslint-plugin-boundaries config)",
   "type": "module",
   "license": "MIT",
