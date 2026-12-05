@@ -1,0 +1,45 @@
+{
+  "name": "oxc-boundaries",
+  "version": "0.1.0",
+  "description": "Fast, ESLint-free module boundary checker for TypeScript and JavaScript powered by oxc-parser (compatible with eslint-plugin-boundaries config)",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kensuke Yanase",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ken3ypa/oxc-boundaries.git"
+  },
+  "homepage": "https://github.com/ken3ypa/oxc-boundaries#readme",
+  "bugs": {
+    "url": "https://github.com/ken3ypa/oxc-boundaries/issues"
+  },
+  "keywords": [
+    "oxc",
+    "oxlint",
+    "boundaries",
+    "architecture",
+    "linter",
+    "typescript",
+    "eslint-plugin-boundaries",
+    "biome"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "oxc-boundaries": "./bin/oxc-boundaries.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": ["bin/", "src/", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "oxc-parser": "^0.127.0"
+  }
+}
