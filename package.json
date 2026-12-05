@@ -27,7 +27,7 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "oxc-boundaries": "./bin/oxc-boundaries.mjs"
+    "oxc-boundaries": "bin/oxc-boundaries.mjs"
   },
   "exports": {
     ".": {
@@ -35,7 +35,12 @@
       "import": "./src/index.mjs"
     }
   },
-  "files": ["bin/", "src/", "README.md", "LICENSE"],
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test test/*.test.mjs"
   },
