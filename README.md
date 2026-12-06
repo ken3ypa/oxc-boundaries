@@ -1,16 +1,12 @@
 # oxc-boundaries
 
-Fast, ESLint-free module boundary checker for TypeScript and JavaScript powered by [`oxc-parser`](https://oxc.rs/), compatible with [`eslint-plugin-boundaries`](https://github.com/javierbrea/eslint-plugin-boundaries) configuration.
+Fast, ESLint-free module boundary checker for TypeScript and JavaScript powered by [oxc-parser](https://oxc.rs/), compatible with [eslint-plugin-boundaries](https://github.com/javierbrea/eslint-plugin-boundaries) configuration.
 
-## Why?
+When migrating from ESLint to Oxlint or Biome, teams often keep ESLint (or Oxlint's `jsPlugins` bridge and `eslint-import-resolver-typescript`) only for architectural boundary checks. oxc-boundaries parses imports and exports directly with oxc-parser and evaluates boundary policies in a single standalone pass:
 
-When migrating from ESLint to **Oxlint** or **Biome**, teams often keep ESLint (or Oxlint's `jsPlugins` bridge + `eslint-import-resolver-typescript`) solely for architectural boundary checks. Crossing the JS plugin boundary and loading ESLint resolvers can turn a ~200ms lint into several seconds and pull dozens of ESLint packages back into `node_modules`.
-
-`oxc-boundaries` parses imports/exports directly with Rust-native `oxc-parser` and evaluates `eslint-plugin-boundaries` policies in a single standalone pass:
-
-- **Single dependency**: only `oxc-parser` (no `eslint`, no `eslint-import-resolver-typescript`)
-- **Drop-in config**: reads `boundaries/files` (with `capture`), `boundaries/dependencies` (`allow`/`disallow`, `{{from.file.captured.*}}`), `boundaries/no-unknown-files`, and `boundaries/no-unknown-dependencies`
-- **Fast enough for hooks & unit tests**: ~200–300ms for 600+ TS/TSX files, ~70ms for single-file incremental checks, and single-digit milliseconds via the programmatic API
+- Single dependency: `oxc-parser` only (no ESLint or TypeScript import resolver packages).
+- Compatible config: supports `boundaries/files` (with `capture`), `boundaries/dependencies` (allow/disallow policies and `{{from.file.captured.*}}`), `boundaries/no-unknown-files`, `boundaries/no-unknown-dependencies`, `boundaries/dependency-nodes`, `boundaries/flag-as-external`, and `tsconfig.json` `extends` / `baseUrl` / `paths` / ESM `.js` to `.ts`/`.tsx` resolution.
+- Fast checks: ~200 to 300ms for 600+ TS/TSX files, ~70ms for single-file checks, and single-digit milliseconds via the programmatic API.
 
 ## Install
 
@@ -20,9 +16,9 @@ npm install --save-dev oxc-boundaries
 
 Requires Node.js >= 20.
 
-## Quick Start
+## Quick start
 
-Create a `.boundaries.json` in your project root:
+Create `.boundaries.json` in your project root:
 
 ```json
 {
@@ -85,13 +81,13 @@ Run the CLI:
 
 ```bash
 npx oxc-boundaries
-# or check specific files (great for lint-staged / agent hooks)
+# or check specific files (for lint-staged or hooks)
 npx oxc-boundaries src/features/billing/page.tsx
 ```
 
-## CLI Options
+## CLI options
 
-```
+```text
 Usage: oxc-boundaries [options] [files...]
 
 Options:
@@ -107,7 +103,7 @@ You can also pass an existing `.oxlintrc.json` via `--config .oxlintrc.json` whi
 
 ## Programmatic API
 
-Ideal for testing your architecture rules directly in Vitest / Jest / `node:test` without spawning linter subprocesses:
+Test architecture rules directly in Vitest, Jest, or `node:test` without spawning subprocesses:
 
 ```ts
 import { checkBoundaries, loadBoundariesConfig } from 'oxc-boundaries'
@@ -123,23 +119,14 @@ const result = checkBoundaries({
 console.log(result.status, result.diagnostics)
 ```
 
-## Suppressing a Single Line
+## Suppressing a single line
 
 ```ts
 // oxc-boundaries-disable-next-line boundaries/dependencies
 import { legacyHelper } from '@/legacy/helper'
 ```
 
-`boundaries-disable-next-line`, `oxlint-disable-next-line`, and `eslint-disable-next-line` are also recognized for migration convenience.
-
-## Supported Features (v0.1)
-
-- `boundaries/files` with glob patterns (`*`, `**`, `?`, `{a,b}`) and positional `capture`
-- `boundaries/dependency-nodes`: `import`, `export`, `dynamic-import`, `require`
-- `boundaries/flag-as-external.unresolvableAlias`
-- `boundaries/dependencies` (`default`, `checkAllOrigins`, `checkUnknownLocals`, `checkInternals`, `policies` with `from.file`, `to.file`, `to.module`, `captured` templates)
-- `boundaries/no-unknown-files` & `boundaries/no-unknown-dependencies`
-- `tsconfig.json` JSONC parsing, `extends`, `baseUrl`, `paths`, and TypeScript ESM `.js` → `.ts`/`.tsx` resolution
+`boundaries-disable-next-line`, `oxlint-disable-next-line`, and `eslint-disable-next-line` are also recognized.
 
 ## License
 
